@@ -161,6 +161,12 @@
                         <span class="cmd-prompt">$></span> Informatique
                     </div>
                     <div class="projects-grid">
+                        <div class="project-card-mini" data-project="quiz">
+                            <div class="project-img">
+                                <img src="quiz.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div class="project-title-mini">Quiz Hygiène informatique et cybersécurité</div>
+                        </div>
                         <div class="project-card-mini" data-project="thales">
                             <div class="project-img">
                                 <img src="thales.jpg" style="width: 100%; height: 100%; object-fit: cover;">
@@ -425,7 +431,7 @@
         const projectsData = {
             lora: {
                 title: "SmartPark LoRa - Caractérisation d'un système de transmission numérique",
-                tag: "#SAE22 #LORA #TÉLÉCOMS #BUT1_R&T",
+                tag: "#LORA #TÉLÉCOMS #BUT1_R&T",
                 objective: "Étudier la faisabilité d'un parking connecté (Smart Parking) utilisant la technologie LoRa : choisir les paramètres de transmission (largeur de bande BW et facteur d'étalement SF) qui respectent le cahier des charges en portée, débit, consommation et duty cycle, puis valider ces choix par des mesures sur les cartes LoRa de l'UCA.",
                 actions: [
                     "Responsable technique « Portée » dans une équipe de 4 : analyse de la portée, choix des paramètres BW/SF, mesures terrain",
@@ -441,6 +447,27 @@
                     { name: "Documentation technique", icon: "fa-file-alt", onDemand: true },
                 ],
                 comment: "Ce projet m'a permis de vraiment faire la distinction entre les résultats calculés théoriquement et ceux trouvés en pratique. Sur le papier, le bilan de liaison et le modèle de propagation donnent des portées précises ; sur le terrain, les mesures de RSSI ne suivent pas toujours ces valeurs. J'ai compris qu'un calcul doit toujours être confronté à une mesure avant de valider un choix technique."
+            },
+            quiz: {
+                title: "Quiz Hygiène informatique - Application Java, site web et échange JSON",
+                tag: "#JAVA #WEB #JSON #CYBERSÉCURITÉ #BUT2_R&T",
+                objective: "Concevoir, en groupe de 3, une plateforme de quiz sur l'hygiène informatique et l'initiation à la cybersécurité : une application Java pour gérer les questions et faire passer le quiz, un site web relié à la même base de données, et un export JSON qui permet aux applications des autres groupes de récupérer nos questions.",
+                actions: [
+                    "Responsable de l'interface graphique de l'application Java dans le RACI du groupe",
+                    "Développement d'une application Java pour créer, modifier et supprimer des questions, et faire passer le quiz",
+                    "Gestion des droits avec un compte administrateur qui gère toutes les questions et réponses",
+                    "Stockage des questions et réponses dans une base de données locale et libre, hébergée sur une machine virtuelle",
+                    "Création d'un site web qui permet de passer le quiz en communiquant avec la base de données",
+                    "Publication des questions et réponses au format JSON à l'adresse /export du site",
+                    "Import des quiz JSON publiés par les autres groupes, de façon sélective et sans doublons",
+                    "Thèmes traités : architecture d'Internet et attaques, mots de passe, sécurité du matériel, sécurité en ligne, sécurité des données, courrier électronique",
+                    "Travail en équipe sous GitHub (RACI, suivi des contributions), uniquement avec des outils sous licence libre",
+                ],
+                techs: ["Java", "Interface graphique Java", "Programmation événementielle", "Base de données", "Site web", "JSON", "Machine virtuelle", "GitHub", "RACI"],
+                proofs: [
+                    { name: "Documentation technique", icon: "fa-file-alt", onDemand: true },
+                ],
+                comment: "En prenant en charge l'interface graphique, j'ai découvert la programmation événementielle : le programme ne suit plus un ordre fixe, il attend les clics de l'utilisateur et doit réagir à n'importe quel moment. Mais la vraie leçon est venue de l'échange JSON entre groupes : un champ mal nommé ou un booléen écrit en texte suffisait à bloquer tout l'import. Ironiquement, c'est un quiz sur la cybersécurité qui m'a appris à ne jamais faire confiance à une donnée qui vient de l'extérieur sans la vérifier avant de l'enregistrer."
             },
             thales: {
                 title: "PHOTO_ATB - Système de traçabilité et archivage photographique pour banc avionique",
