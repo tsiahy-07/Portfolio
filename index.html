@@ -136,7 +136,12 @@
                         <span class="cmd-prompt">$></span> Réseaux
                     </div>
                     <div class="projects-grid">
-                        <p class="projects-empty">// Projets en cours d'ajout</p>
+                        <div class="project-card-mini" data-project="multisite">
+                            <div class="project-img">
+                                <img src="multisite.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div class="project-title-mini">Concevoir un réseau multisite</div>
+                        </div>
                     </div>
                 </div>
 
@@ -429,9 +434,30 @@
         
         // DONNÉES DES PROJETS AVEC COMMENTAIRES PERSONNELS
         const projectsData = {
+            multisite: {
+                title: "Concevoir un réseau informatique sécurisé multisite",
+                tag: "#SAE3.CYBER.03 #CISCO #VPN #ASA #OSPF #CYBERSÉCURITÉ #BUT2_R&T",
+                objective: "Concevoir, configurer et sécuriser en équipe le réseau d'un site d'entreprise relié à d'autres sites : d'abord en simulation sous Packet Tracer, puis en production sur de vrais équipements Cisco, avec des liaisons sécurisées entre les sites et un accès à distance pour les utilisateurs nomades.",
+                actions: [
+                    "Étude de la topologie sous Packet Tracer avant le passage sur le matériel réel (routeurs, commutateurs, pare-feu Cisco ASA 5505)",
+                    "Plan d'adressage IP complet : découpage en sous-réseaux et 4 VLAN (collaborateurs, administration, téléphonie IP, gestion)",
+                    "Redondance de niveau 2 avec STP/RSTP et de niveau 3 avec HSRP, avec équilibrage de charge par VLAN",
+                    "Routage dynamique OSPF entre les sites, sans diffusion des réseaux internes vers l'extérieur",
+                    "Sécurisation des accès aux équipements : SSH, AAA, ACL, NAT et désactivation des ports inutilisés",
+                    "Liaison sécurisée entre les sites par VPN IPsec et accès nomade par VPN SSL sur le pare-feu ASA",
+                    "Mise en place d'une DMZ avec un serveur web accessible depuis Internet",
+                    "Configuration à distance des équipements réels via OpenVPN, SSH et ports console (minicom)",
+                    "Tests de robustesse : coupure volontaire d'interfaces, vérification de la reprise HSRP et de la convergence RSTP",
+                ],
+                techs: ["Cisco Packet Tracer", "Routeurs et commutateurs Cisco", "Pare-feu Cisco ASA 5505", "VLAN", "STP/RSTP", "HSRP", "OSPF", "NAT", "ACL", "SSH / AAA", "VPN IPsec", "VPN SSL", "DMZ", "GNS3", "OpenVPN"],
+                proofs: [
+                    { name: "Documentation technique", icon: "fa-file-alt", onDemand: true },
+                ],
+                comment: "Passer de Packet Tracer au vrai matériel a été un choc : une configuration qui fonctionnait parfaitement en simulation était refusée sur l'équipement réel, à cause d'une version d'IOS différente ou d'un nom d'interface qui ne correspondait pas. J'ai appris à lire les messages d'erreur au lieu de recopier mes commandes, et à vérifier chaque étape avec show ip interface brief et show cdp neighbors. Ce projet m'a aussi montré qu'un réseau n'est vraiment fiable que lorsqu'on a osé le casser : couper un lien volontairement et voir HSRP basculer tout seul m'a plus appris que n'importe quel schéma."
+            },
             lora: {
                 title: "SmartPark LoRa - Caractérisation d'un système de transmission numérique",
-                tag: "#LORA #TÉLÉCOMS #BUT1_R&T",
+                tag: "#SAE22 #LORA #TÉLÉCOMS #BUT1_R&T",
                 objective: "Étudier la faisabilité d'un parking connecté (Smart Parking) utilisant la technologie LoRa : choisir les paramètres de transmission (largeur de bande BW et facteur d'étalement SF) qui respectent le cahier des charges en portée, débit, consommation et duty cycle, puis valider ces choix par des mesures sur les cartes LoRa de l'UCA.",
                 actions: [
                     "Responsable technique « Portée » dans une équipe de 4 : analyse de la portée, choix des paramètres BW/SF, mesures terrain",
@@ -450,7 +476,7 @@
             },
             quiz: {
                 title: "Quiz Hygiène informatique - Application Java, site web et échange JSON",
-                tag: "#JAVA #WEB #JSON #CYBERSÉCURITÉ #BUT2_R&T",
+                tag: "#SAE302 #JAVA #WEB #JSON #CYBERSÉCURITÉ #BUT2_R&T",
                 objective: "Concevoir, en groupe de 3, une plateforme de quiz sur l'hygiène informatique et l'initiation à la cybersécurité : une application Java pour gérer les questions et faire passer le quiz, un site web relié à la même base de données, et un export JSON qui permet aux applications des autres groupes de récupérer nos questions.",
                 actions: [
                     "Responsable de l'interface graphique de l'application Java dans le RACI du groupe",
