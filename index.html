@@ -142,6 +142,12 @@
                             </div>
                             <div class="project-title-mini">Concevoir un réseau multisite</div>
                         </div>
+                        <div class="project-card-mini" data-project="pme">
+                            <div class="project-img">
+                                <img src="reseau_pme.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div class="project-title-mini">Réseau informatique d'une PME</div>
+                        </div>
                     </div>
                 </div>
 
@@ -454,6 +460,27 @@
                     { name: "Documentation technique", icon: "fa-file-alt", onDemand: true },
                 ],
                 comment: "Passer de Packet Tracer au vrai matériel a été un choc : une configuration qui fonctionnait parfaitement en simulation était refusée sur l'équipement réel, à cause d'une version d'IOS différente ou d'un nom d'interface qui ne correspondait pas. J'ai appris à lire les messages d'erreur au lieu de recopier mes commandes, et à vérifier chaque étape avec show ip interface brief et show cdp neighbors. Ce projet m'a aussi montré qu'un réseau n'est vraiment fiable que lorsqu'on a osé le casser : couper un lien volontairement et voir HSRP basculer tout seul m'a plus appris que n'importe quel schéma."
+            },
+            pme: {
+                title: "Construire le réseau informatique d'une PME",
+                tag: "#SAE21 #CISCO #ASA #DMZ #NAT #BUT1_R&T",
+                objective: "Construire, en groupe de 3 sous Cisco Packet Tracer, le réseau complet d'une petite entreprise : commutation, routage inter-VLAN, services réseau (DHCP, DNS) et sécurité avec un pare-feu Cisco ASA, une DMZ et un accès à Internet par un fournisseur d'accès simulé.",
+                actions: [
+                    "Reconstitution de la topologie et plan d'adressage complet à partir du cahier des charges (VLAN en /24, liens point à point en /30, DMZ, réseau public)",
+                    "Cœur de réseau avec un switch de niveau 3 (MLS) : 3 VLAN (RH, Ingénierie, Serveurs) et routage inter-VLAN par interfaces virtuelles (SVI)",
+                    "Redondance entre les switchs d'accès avec STP, MLS forcé comme pont racine et trunks limités aux VLAN nécessaires",
+                    "Serveur DHCP unique pour tous les VLAN grâce au relais DHCP (ip helper-address) sur le MLS",
+                    "Pare-feu Cisco ASA 5505 : zones inside, outside et DMZ, accès au serveur web de la DMZ uniquement sur les ports 80 et 443, filtrage du trafic retour",
+                    "NAT dynamique (overload) pour les clients internes et NAT statique pour publier les serveurs de la DMZ",
+                    "Routage EIGRP entre le fournisseur d'accès et le réseau public de test 8.8.0.0/16",
+                    "Split DNS : www.entreprise.com résolu en adresse privée en interne et en adresse publique depuis l'extérieur",
+                    "Tests finaux en mode Simulation de Packet Tracer et vidéo de démonstration",
+                ],
+                techs: ["Cisco Packet Tracer", "Switch niveau 3 (MLS)", "VLAN / SVI", "STP", "Relais DHCP", "DNS / Split DNS", "Pare-feu Cisco ASA 5505", "DMZ", "NAT / PAT", "ACL", "EIGRP", "Travail en équipe"],
+                proofs: [
+                    { name: "Documentation technique", icon: "fa-file-alt", onDemand: true },
+                ],
+                comment: "Ce projet m'a appris à ne plus faire aveuglément confiance au ping. Pendant des jours, on a cru que notre réseau était cassé alors que c'était simplement le pare-feu ASA qui refusait de répondre aux pings. J'ai appris à distinguer « Destination host unreachable » (le paquet ne sait pas où aller) de « Request timed out » (le paquet part mais la réponse ne revient pas), et à tester avec tracert ou telnet sur le port 80 pour savoir où le trafic s'arrête vraiment. Autre surprise : la limite de licence de l'ASA, qui nous a obligés à utiliser no forward, correspondait en fait exactement au rôle d'une DMZ : recevoir des connexions sans jamais en initier vers l'intérieur."
             },
             lora: {
                 title: "SmartPark LoRa - Caractérisation d'un système de transmission numérique",
