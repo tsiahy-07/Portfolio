@@ -855,3 +855,18 @@ footer {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
 }
+
+/* Projets : domaine vide et documentation sur demande */
+.projects-empty {
+    font-family: 'JetBrains Mono', monospace;
+    color: #2aaf5a99;
+    font-size: 0.9rem;
+}
+
+.ondemand-msg {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border: 1px dashed #2aaf5a66;
+    color: #b5ffcf;
+    font-size: 0.85rem;
+}
