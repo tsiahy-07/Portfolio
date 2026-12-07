@@ -148,6 +148,12 @@
                             </div>
                             <div class="project-title-mini">Réseau informatique d'une PME</div>
                         </div>
+                        <div class="project-card-mini" data-project="domestique">
+                            <div class="project-img">
+                                <img src="reseau_domestique.jpg" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div class="project-title-mini">Analyse de mon réseau domestique</div>
+                        </div>
                     </div>
                 </div>
 
@@ -481,6 +487,26 @@
                     { name: "Documentation technique", icon: "fa-file-alt", onDemand: true },
                 ],
                 comment: "Ce projet m'a appris à ne plus faire aveuglément confiance au ping. Pendant des jours, on a cru que notre réseau était cassé alors que c'était simplement le pare-feu ASA qui refusait de répondre aux pings. J'ai appris à distinguer « Destination host unreachable » (le paquet ne sait pas où aller) de « Request timed out » (le paquet part mais la réponse ne revient pas), et à tester avec tracert ou telnet sur le port 80 pour savoir où le trafic s'arrête vraiment. Autre surprise : la limite de licence de l'ASA, qui nous a obligés à utiliser no forward, correspondait en fait exactement au rôle d'une DMZ : recevoir des connexions sans jamais en initier vers l'intérieur."
+            },
+            domestique: {
+                title: "Découvrir et analyser mon réseau domestique",
+                tag: "#SAE12 #WIRESHARK #TRACEROUTE #ÉNERGIE #BUT1_R&T",
+                objective: "Appliquer les bases des réseaux en dehors des TP, sur mon propre accès Internet : comprendre la configuration de mon réseau domestique, identifier les équipements et opérateurs traversés jusqu'aux serveurs web, analyser le trafic de mon ordinateur, puis estimer l'énergie consommée et l'empreinte carbone associée.",
+                actions: [
+                    "Relevé de la configuration réseau de mon ordinateur (adresse IP, masque, passerelle, DNS) et calcul du nombre de machines possibles dans le réseau",
+                    "Identification de mon adresse IP publique, de son réseau et de mon opérateur avec bgp.he.net",
+                    "Schéma de mon environnement réseau sous draw.io (ordinateur, box, serveurs DHCP et DNS, serveur web)",
+                    "Capture Wireshark d'un ping vers un site web pour comprendre quelles adresses MAC et IP sont visibles à chaque étape",
+                    "Traceroute vers plusieurs serveurs (CNRS, YouTube, NYU) et identification des opérateurs et numéros d'AS traversés",
+                    "Analyse du trafic de mes applications avec l'outil Conversations de Wireshark (Ethernet, IPv4, TCP)",
+                    "Mesure de la consommation du processeur selon sa charge et comparaison avec celle d'un réfrigérateur",
+                    "Conversion de la consommation électrique en émissions de CO2 selon le mix énergétique (France et Pologne)",
+                ],
+                techs: ["Wireshark", "Traceroute", "Commandes réseau", "bgp.he.net / RIPE", "draw.io", "Adressage IP", "Adresses MAC", "Systèmes autonomes (AS)", "Mesure de consommation CPU", "Electricity Maps"],
+                proofs: [
+                    { name: "Documentation technique", icon: "fa-file-alt", onDemand: true },
+                ],
+                comment: "Ce projet a changé ma façon de voir Internet. En capturant un simple ping avec Wireshark, j'ai découvert que mon ordinateur ne connaît jamais l'adresse MAC du serveur web : il ne connaît que celle de ma box, qui relaie tout. Et le serveur, lui, ne voit pas mon adresse privée mais l'adresse publique de mon opérateur. Avec traceroute, j'ai vu qu'une requête vers une université américaine traverse plusieurs opérateurs et systèmes autonomes en quelques millisecondes. Enfin, la partie énergie m'a fait relativiser : recharger mon ordinateur n'a pas du tout le même impact carbone en France qu'en Pologne, à cause du mix électrique."
             },
             lora: {
                 title: "SmartPark LoRa - Caractérisation d'un système de transmission numérique",
